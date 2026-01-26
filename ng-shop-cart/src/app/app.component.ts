@@ -1,73 +1,28 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './navbar/navbar.component';
-import { ProductCardComponent } from './product-card/product-card.component';
-import { Product } from './models/product.model';
+import { ProductService } from './services/product.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, NavbarComponent, ProductCardComponent],
+  imports: [CommonModule, RouterOutlet, NavbarComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class AppComponent {
-  products: Product[] = [
-    {
-      id: 1,
-      name: 'Urban Explorer Backpack',
-      description: 'Durable, water-resistant backpack with multiple compartments.',
-      price: 79.99,
-      imageUrl: '/images/backpack.png'
-    },
-    {
-      id: 2,
-      name: 'Noise-Cancelling Headphones',
-      description: 'Immersive sound quality with active noise cancellation.',
-      price: 199.99,
-      imageUrl: '/images/headphones.png'
-    },
-    {
-      id: 3,
-      name: 'Ceramic Coffee Mug',
-      description: 'Minimalist ceramic mug, perfect for your morning brew.',
-      price: 12.50,
-      imageUrl: '/images/mug.png'
-    },
-    {
-      id: 4,
-      name: 'Running Sneakers',
-      description: 'Lightweight and breathable sneakers designed for comfort.',
-      price: 89.99,
-      imageUrl: '/images/shoes.png'
-    },
-    {
-      id: 5,
-      name: 'Analog Wristwatch',
-      description: 'Classic design with a genuine leather strap.',
-      price: 149.50,
-      imageUrl: '/images/watch.png'
-    }
-  ];
+export class AppComponent implements OnInit {
+  cartCount: number = 0;
 
-  filteredProducts: Product[] = [...this.products];
-  cart: Product[] = [];
+  constructor(private productService: ProductService) { }
+
+  ngOnInit(): void {
+    this.productService.getCart().subscribe(cart => {
+      this.cartCount = cart.length;
+    });
+  }
 
   handleSearch(query: string) {
-    if (!query) {
-      this.filteredProducts = [...this.products];
-    } else {
-      this.filteredProducts = this.products.filter(p =>
-        p.name.toLowerCase().includes(query.toLowerCase())
-      );
-    }
-  }
-
-  addToCart(product: Product) {
-    this.cart.push(product);
-  }
-
-  isProductInCart(product: Product): boolean {
-    return this.cart.some(p => p.id === product.id);
+    this.productService.setSearchQuery(query);
   }
 }

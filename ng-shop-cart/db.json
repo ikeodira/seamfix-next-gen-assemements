@@ -1,0 +1,64 @@
+{
+    "products": [
+        {
+            "id": 1,
+            "name": "Urban Explorer Backpack",
+            "description": "Durable, water-resistant backpack with multiple compartments.",
+            "price": 79.99,
+            "category": "Accessories",
+            "imageUrl": "/images/backpack.png",
+            "inStock": true,
+            "rating": 4.8
+        },
+        {
+            "id": 2,
+            "name": "Noise-Cancelling Headphones",
+            "description": "Immersive sound quality with active noise cancellation.",
+            "price": 199.99,
+            "category": "Electronics",
+            "imageUrl": "/images/headphones.png",
+            "inStock": true,
+            "rating": 4.5
+        },
+        {
+            "id": 3,
+            "name": "Ceramic Coffee Mug",
+            "description": "Minimalist ceramic mug, perfect for your morning brew.",
+            "price": 12.50,
+            "category": "Kitchen",
+            "imageUrl": "/images/mug.png",
+            "inStock": true,
+            "rating": 4.2
+        },
+        {
+            "id": 4,
+            "name": "Running Sneakers",
+            "description": "Lightweight and breathable sneakers designed for comfort.",
+            "price": 89.99,
+            "category": "Footwear",
+            "imageUrl": "/images/shoes.png",
+            "inStock": false,
+            "rating": 4.7
+        },
+        {
+            "id": 5,
+            "name": "Analog Wristwatch",
+            "description": "Classic design with a genuine leather strap.",
+            "price": 149.50,
+            "category": "Accessories",
+            "imageUrl": "/images/watch.png",
+            "inStock": true,
+            "rating": 4.6
+        },
+        {
+            "id": 6,
+            "name": "Wireless Headphones",
+            "description": "Premium noise-cancelling wireless headphones with 30-hour battery life",
+            "price": 199.99,
+            "category": "Electronics",
+            "imageUrl": "https://via.placeholder.com/400x300/4A90E2/ffffff?text=Headphones",
+            "inStock": true,
+            "rating": 4.5
+        }
+    ]
+}

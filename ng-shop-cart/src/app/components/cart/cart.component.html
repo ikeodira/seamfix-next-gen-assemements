@@ -1,0 +1,12 @@
+<div class="cart-container">
+    <h2>Your Cart</h2>
+    <ul *ngIf="cartItems.length > 0; else emptyCart">
+        <li *ngFor="let item of cartItems">
+            {{ item.name }}
+            <button (click)="removeFromCart(item.id)" class="remove-btn">Remove</button>
+        </li>
+    </ul>
+    <ng-template #emptyCart>
+        <p>Your cart is empty.</p>
+    </ng-template>
+</div>
