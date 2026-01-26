@@ -1,14 +1,6 @@
-<app-navbar [cartCount]="cart.length" (searchQuery)="handleSearch($event)">
+<app-navbar [cartCount]="cartCount" (searchQuery)="handleSearch($event)">
 </app-navbar>
 
 <main class="container">
-  <div class="product-grid">
-    <app-product-card *ngFor="let product of filteredProducts" [product]="product"
-      [isSelected]="isProductInCart(product)" (productSelected)="addToCart($event)">
-    </app-product-card>
-  </div>
-
-  <div *ngIf="filteredProducts.length === 0" class="no-results">
-    No products found.
-  </div>
+  <router-outlet></router-outlet>
 </main>

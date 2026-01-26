@@ -1,7 +1,7 @@
 <nav class="navbar">
-    <div class="logo">ShopCart</div>
+    <div class="logo" routerLink="/" style="cursor: pointer;">ShopCart</div>
     <app-search-input (search)="onSearch($event)"></app-search-input>
-    <div class="cart-badge">
+    <div class="cart-badge" routerLink="/cart" style="cursor: pointer;">
         Cart: <span class="count">{{ cartCount }}</span>
     </div>
 </nav>

@@ -1,0 +1,13 @@
+<div class="product-grid">
+    @for (product of filteredProducts; track product.id) {
+    <app-product-card [product]="product" [isSelected]="isProductInCart(product)"
+        (productSelected)="onProductClick(product)">
+    </app-product-card>
+    }
+</div>
+
+@if (filteredProducts.length === 0) {
+<div class="no-results">
+    No products found.
+</div>
+}
