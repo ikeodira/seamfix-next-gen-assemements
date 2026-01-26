@@ -1,0 +1,130 @@
+<div class="form-container">
+    <h2>Add New Product</h2>
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input id="name" type="text" formControlName="name" placeholder="Product Name">
+            @if (productForm.get('name')?.touched && productForm.get('name')?.invalid) {
+            <div class="error">
+                @if (productForm.get('name')?.errors?.['required']) {
+                <small>Name is required.</small>
+                }
+                @if (productForm.get('name')?.errors?.['minlength']) {
+                <small>Name must be at least 3 characters.</small>
+                }
+            </div>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" formControlName="description" placeholder="Product Description"></textarea>
+            @if (productForm.get('description')?.touched && productForm.get('description')?.invalid) {
+            <div class="error">
+                @if (productForm.get('description')?.errors?.['required']) {
+                <small>Description is required.</small>
+                }
+                @if (productForm.get('description')?.errors?.['minlength']) {
+                <small>Description must be at least 10 characters.</small>
+                }
+            </div>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="price">Price</label>
+            <input id="price" type="number" formControlName="price" placeholder="Price">
+            @if (productForm.get('price')?.touched && productForm.get('price')?.invalid) {
+            <div class="error">
+                @if (productForm.get('price')?.errors?.['required']) {
+                <small>Price is required.</small>
+                }
+                @if (productForm.get('price')?.errors?.['min']) {
+                <small>Price must be at least 50.</small>
+                }
+            </div>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" formControlName="category">
+                <option value="">Select Category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Kitchen">Kitchen</option>
+                <option value="Footwear">Footwear</option>
+            </select>
+            @if (productForm.get('category')?.touched && productForm.get('category')?.invalid) {
+            <div class="error">
+                <small>Category is required.</small>
+            </div>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="image">Product Image</label>
+            <input id="image" type="file" (change)="onFileSelected($event)" accept="image/*">
+            @if (productForm.get('imageUrl')?.value) {
+            <div class="image-preview">
+                <img [src]="productForm.get('imageUrl')?.value" alt="Product Preview"
+                    style="max-width: 200px; margin-top: 10px; border-radius: 8px;">
+            </div>
+            }
+            @if (productForm.get('imageUrl')?.touched && productForm.get('imageUrl')?.invalid) {
+            <div class="error">
+                <small>Image is required.</small>
+            </div>
+            }
+        </div>
+
+        <div class="form-group checkbox-group">
+            <label for="inStock">
+                <input id="inStock" type="checkbox" formControlName="inStock">
+                In Stock
+            </label>
+        </div>
+
+        <div class="form-group">
+            <label for="rating">Rating (0-5)</label>
+            <input id="rating" type="number" formControlName="rating" min="0" max="5" step="0.1">
+            @if (productForm.get('rating')?.touched && productForm.get('rating')?.invalid) {
+            <div class="error">
+                <small>Rating must be between 0 and 5.</small>
+            </div>
+            }
+        </div>
+
+        <div class="properties-section" formArrayName="properties">
+            <h3>Properties</h3>
+            @for (prop of properties.controls; track $index; let i = $index) {
+            <div [formGroupName]="i" class="property-group">
+                <div class="form-group">
+                    <label>Color</label>
+                    <input type="text" formControlName="color" placeholder="Color">
+                    @if (prop.get('color')?.touched && prop.get('color')?.invalid) {
+                    <div class="error">
+                        <small>Color is required.</small>
+                    </div>
+                    }
+                </div>
+                <div class="form-group">
+                    <label>Weight</label>
+                    <input type="text" formControlName="weight" placeholder="Weight">
+                    @if (prop.get('weight')?.touched && prop.get('weight')?.invalid) {
+                    <div class="error">
+                        <small>Weight is required.</small>
+                    </div>
+                    }
+                </div>
+                <button type="button" class="btn-remove" (click)="removeProperty(i)"
+                    [disabled]="properties.length === 1">Remove</button>
+            </div>
+            }
+            <button type="button" class="btn-add" (click)="addProperty()">Add Property</button>
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="productForm.invalid">Create Product</button>
+    </form>
+</div>

@@ -1,0 +1,249 @@
+.form-container {
+    width: 55%;
+    margin: 20px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    font-family: 'Inter', sans-serif;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #1a202c;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #2d3748;
+    background-color: #fff;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+input[type="file"] {
+    padding: 10px;
+    background-color: #f7fafc;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #4299e1;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.15);
+    outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a0aec0;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.5;
+}
+
+.checkbox-group {
+    background-color: #f7fafc;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    margin-bottom: 0;
+    color: #2d3748;
+}
+
+.checkbox-group input {
+    width: 20px;
+    height: 20px;
+    accent-color: #4299e1;
+    border-color: #cbd5e0;
+    cursor: pointer;
+}
+
+.error {
+    color: #e53e3e;
+    font-size: 0.875rem;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.error::before {
+    content: "⚠";
+    font-size: 1rem;
+}
+
+.properties-section {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px dashed #e2e8f0;
+}
+
+.properties-section h3 {
+    color: #2d3748;
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+}
+
+.property-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 20px;
+    align-items: start;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #edf2f7;
+    transition: transform 0.2s;
+}
+
+.property-group:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.property-group .form-group {
+    margin-bottom: 0;
+}
+
+.btn-remove {
+    margin-top: 32px;
+    padding: 10px 16px;
+    background-color: #fff;
+    color: #e53e3e;
+    border: 1px solid #e53e3e;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-remove:hover:not(:disabled) {
+    background-color: #e53e3e;
+    color: white;
+}
+
+.btn-remove:disabled {
+    color: #cbd5e0;
+    border-color: #cbd5e0;
+    cursor: not-allowed;
+    background-color: transparent;
+}
+
+.btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 30px;
+    padding: 10px 20px;
+    background-color: #48bb78;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.btn-add:hover {
+    background-color: #38a169;
+}
+
+.btn-add::before {
+    content: "+";
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 16px;
+    background-color: #4299e1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 6px rgba(66, 153, 225, 0.3);
+}
+
+.btn-submit:hover:not(:disabled) {
+    background-color: #3182ce;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 8px rgba(66, 153, 225, 0.4);
+}
+
+.btn-submit:disabled {
+    background-color: #cbd5e0;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.image-preview {
+    margin-top: 12px;
+    padding: 10px;
+    background-color: #f7fafc;
+    border-radius: 8px;
+    border: 1px dashed #cbd5e0;
+    display: inline-block;
+}
+
+.image-preview img {
+    display: block;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 640px) {
+    .form-container {
+        padding: 20px;
+        margin: 20px;
+    }
+
+    .property-group {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .btn-remove {
+        margin-top: 0;
+        width: 100%;
+    }
+}

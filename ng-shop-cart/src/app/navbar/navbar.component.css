@@ -18,6 +18,38 @@
     text-transform: uppercase;
 }
 
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-add-product {
+    padding: 8px 16px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-add-product:hover {
+    background-color: #2980b9;
+    transform: translateY(-1px);
+}
+
+.btn-add-product::before {
+    content: '+';
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
 .cart-badge {
     font-size: 0.875rem;
     font-weight: 500;
