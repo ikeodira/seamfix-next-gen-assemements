@@ -26,6 +26,10 @@ export class ProductService {
     return this.http.get<Product[]>(`${this.apiUrl}?category=${category}`);
   }
 
+  createProduct(product: Product): Observable<Product> {
+    return this.http.post<Product>(this.apiUrl, product);
+  }
+
   addToCart(product: Product): void {
     if (!this.isInCart(product)) {
       this.cart.push(product);

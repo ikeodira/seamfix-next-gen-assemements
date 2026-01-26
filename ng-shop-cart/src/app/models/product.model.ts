@@ -7,4 +7,5 @@ export interface Product {
   category: string;
   inStock: boolean;
   rating: number;
+  properties?: { color: string; weight: string }[];
 }
