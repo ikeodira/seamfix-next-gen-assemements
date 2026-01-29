@@ -64,8 +64,8 @@
         </div>
 
         <div class="form-group">
-            <label for="image">Product Image</label>
-            <input id="image" type="file" (change)="onFileSelected($event)" accept="image/*">
+            <label for="imageUrl">Product Image URL</label>
+            <input id="imageUrl" type="text" formControlName="imageUrl" placeholder="https://example.com/image.jpg">
             @if (productForm.get('imageUrl')?.value) {
             <div class="image-preview">
                 <img [src]="productForm.get('imageUrl')?.value" alt="Product Preview"
@@ -74,7 +74,12 @@
             }
             @if (productForm.get('imageUrl')?.touched && productForm.get('imageUrl')?.invalid) {
             <div class="error">
-                <small>Image is required.</small>
+                @if (productForm.get('imageUrl')?.errors?.['required']) {
+                <small>Image URL is required.</small>
+                }
+                @if (productForm.get('imageUrl')?.errors?.['pattern']) {
+                <small>Please enter a valid URL.</small>
+                }
             </div>
             }
         </div>

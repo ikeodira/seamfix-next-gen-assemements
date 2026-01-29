@@ -24,7 +24,7 @@ export class ProductFormComponent {
       description: ['', [Validators.required, Validators.minLength(10)]],
       price: [null, [Validators.required, Validators.min(50)]],
       category: ['', Validators.required],
-      imageUrl: ['', Validators.required],
+      imageUrl: ['', [Validators.required, Validators.pattern('https?://.+')]],
       inStock: [true],
       rating: [0, [Validators.min(0), Validators.max(5)]],
       properties: this.fb.array([])
@@ -48,19 +48,6 @@ export class ProductFormComponent {
   removeProperty(index: number): void {
     if (this.properties.length > 1) {
       this.properties.removeAt(index);
-    }
-  }
-
-  onFileSelected(event: any): void {
-    const file = event.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        this.productForm.patchValue({
-          imageUrl: reader.result
-        });
-      };
-      reader.readAsDataURL(file);
     }
   }
 
