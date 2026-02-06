@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ProductService } from '../../services/product.service';
+import { StateService } from '../../services/state.service';
 import { Product } from '../../models/product.model';
 
 @Component({
@@ -13,15 +13,15 @@ import { Product } from '../../models/product.model';
 export class CartComponent implements OnInit {
   cartItems: Product[] = [];
 
-  constructor(private productService: ProductService) { }
+  constructor(private stateService: StateService) { }
 
   ngOnInit(): void {
-    this.productService.getCart().subscribe(items => {
+    this.stateService.cart$.subscribe(items => {
       this.cartItems = items;
     });
   }
 
   removeFromCart(id: number): void {
-    this.productService.removeFromCart(id);
+    this.stateService.removeFromCart(id);
   }
 }

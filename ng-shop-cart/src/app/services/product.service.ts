@@ -1,60 +1,39 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject } from 'rxjs';
+import { Observable } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { Product } from '../models/product.model';
+import { ErrorHandlerService } from './error-handler.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ProductService {
   private apiUrl = 'http://localhost:3000/products';
-  private cart: Product[] = [];
-  private cartSubject = new BehaviorSubject<Product[]>([]);
-  private searchSubject = new BehaviorSubject<string>('');
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private errorHandler: ErrorHandlerService) { }
 
   getAllProducts(): Observable<Product[]> {
-    return this.http.get<Product[]>(this.apiUrl);
+    return this.http.get<Product[]>(this.apiUrl).pipe(
+      catchError((error) => this.errorHandler.handleError(error))
+    );
   }
 
   getProductById(id: number): Observable<Product> {
-    return this.http.get<Product>(`${this.apiUrl}/${id}`);
+    return this.http.get<Product>(`${this.apiUrl}/${id}`).pipe(
+      catchError((error) => this.errorHandler.handleError(error))
+    );
   }
 
   getProductsByCategory(category: string): Observable<Product[]> {
-    return this.http.get<Product[]>(`${this.apiUrl}?category=${category}`);
+    return this.http.get<Product[]>(`${this.apiUrl}?category=${category}`).pipe(
+      catchError((error) => this.errorHandler.handleError(error))
+    );
   }
 
   createProduct(product: Product): Observable<Product> {
-    return this.http.post<Product>(this.apiUrl, product);
-  }
-
-  addToCart(product: Product): void {
-    if (!this.isInCart(product)) {
-      this.cart.push(product);
-      this.cartSubject.next(this.cart);
-    }
-  }
-
-  removeFromCart(productId: number): void {
-    this.cart = this.cart.filter(p => p.id !== productId);
-    this.cartSubject.next(this.cart);
-  }
-
-  getCart(): Observable<Product[]> {
-    return this.cartSubject.asObservable();
-  }
-
-  isInCart(product: Product): boolean {
-    return this.cart.some(p => p.id === product.id);
-  }
-
-  setSearchQuery(query: string): void {
-    this.searchSubject.next(query);
-  }
-
-  getSearchQuery(): Observable<string> {
-    return this.searchSubject.asObservable();
+    return this.http.post<Product>(this.apiUrl, product).pipe(
+      catchError((error) => this.errorHandler.handleError(error))
+    );
   }
 }

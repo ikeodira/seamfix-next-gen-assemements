@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProductService } from '../../services/product.service';
 import { Product } from '../../models/product.model';
+import { StateService } from '../../services/state.service';
 
 @Component({
   selector: 'app-product-detail',
@@ -19,7 +20,8 @@ export class ProductDetailComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private productService: ProductService
+    private productService: ProductService,
+    private stateService: StateService
   ) { }
 
   ngOnInit(): void {
@@ -27,10 +29,24 @@ export class ProductDetailComponent implements OnInit {
     this.category = this.route.snapshot.queryParamMap.get('category') || '';
 
     if (id) {
+      // Fetch product
       this.productService.getProductById(id).subscribe(product => {
         this.product = product;
-        this.isInCart = this.productService.isInCart(product);
+        // Check if in cart
+        this.checkIfInCart();
       });
+    }
+
+    // Subscribe to cart changes to update isInCart live
+    this.stateService.cart$.subscribe(() => {
+      this.checkIfInCart();
+    });
+  }
+
+  checkIfInCart(): void {
+    if (this.product) {
+      const cart = this.stateService.cart$.getValue();
+      this.isInCart = cart.some(p => p.id === this.product!.id);
     }
   }
 
@@ -38,11 +54,10 @@ export class ProductDetailComponent implements OnInit {
     if (!this.product) return;
 
     if (this.isInCart) {
-      this.productService.removeFromCart(this.product.id);
-      this.isInCart = false;
+      this.stateService.removeFromCart(this.product.id);
     } else {
-      this.productService.addToCart(this.product);
-      this.isInCart = true;
+      this.stateService.addToCart(this.product);
+
     }
   }
 

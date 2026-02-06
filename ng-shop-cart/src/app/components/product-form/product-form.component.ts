@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ProductService } from '../../services/product.service';
+import { StateService } from '../../services/state.service';
 
 @Component({
   selector: 'app-product-form',
@@ -17,8 +18,10 @@ export class ProductFormComponent {
   constructor(
     private fb: FormBuilder,
     private productService: ProductService,
+    private stateService: StateService,
     private router: Router
   ) {
+    // ... group definition remains same
     this.productForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(3)]],
       description: ['', [Validators.required, Validators.minLength(10)]],
@@ -32,6 +35,7 @@ export class ProductFormComponent {
 
     this.addProperty();
   }
+
 
   get properties(): FormArray {
     return this.productForm.get('properties') as FormArray;
@@ -53,15 +57,20 @@ export class ProductFormComponent {
 
   onSubmit(): void {
     if (this.productForm.valid) {
+      this.stateService.setLoading(true);
       this.productService.createProduct(this.productForm.value).subscribe({
-        next: () => {
+        next: (newProduct) => {
+          this.stateService.addProduct(newProduct);
+          this.stateService.setLoading(false);
           alert('Product created successfully!');
           this.productForm.reset();
           this.router.navigate(['/']);
         },
         error: (err) => {
+          this.stateService.setLoading(false);
+          this.stateService.setError(err.message);
           console.error('Error creating product:', err);
-          alert('Failed to create product.');
+          alert(`Failed to create product: ${err.message}`);
         }
       });
     } else {

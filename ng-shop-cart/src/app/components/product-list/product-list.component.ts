@@ -2,8 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { ProductService } from '../../services/product.service';
+import { StateService } from '../../services/state.service';
 import { Product } from '../../models/product.model';
 import { ProductCardComponent } from '../../product-card/product-card.component';
+import { combineLatest } from 'rxjs';
 
 @Component({
   selector: 'app-product-list',
@@ -15,20 +17,44 @@ import { ProductCardComponent } from '../../product-card/product-card.component'
 export class ProductListComponent implements OnInit {
   products: Product[] = [];
   filteredProducts: Product[] = [];
+  cart: Product[] = [];
+  loading$: any;
+  error$: any;
 
-  constructor(private productService: ProductService, private router: Router) { }
+  constructor(
+    private productService: ProductService,
+    private stateService: StateService,
+    private router: Router
+  ) {
+    this.loading$ = this.stateService.loading$;
+    this.error$ = this.stateService.error$;
+  }
 
   ngOnInit(): void {
-    this.productService.getAllProducts().subscribe(products => {
-      this.products = products;
-      this.filteredProducts = products;
+    this.stateService.setLoading(true);
+    this.productService.getAllProducts().subscribe({
+      next: (products) => {
+        this.stateService.setProducts(products);
+      },
+      error: (err) => {
+        // Error is already handled by interceptor/service but we might want to update local state if not done
+        // Actually ProductService re-throws, so we catch here to update global error state
+        this.stateService.setError(err.message);
+      }
     });
 
-    this.productService.getSearchQuery().subscribe(query => {
+    combineLatest([
+      this.stateService.products$,
+      this.stateService.searchQuery$,
+      this.stateService.cart$
+    ]).subscribe(([products, query, cart]) => {
+      this.products = products;
+      this.cart = cart;
+
       if (!query) {
-        this.filteredProducts = this.products;
+        this.filteredProducts = products;
       } else {
-        this.filteredProducts = this.products.filter(p =>
+        this.filteredProducts = products.filter(p =>
           p.name.toLowerCase().includes(query.toLowerCase())
         );
       }
@@ -36,7 +62,7 @@ export class ProductListComponent implements OnInit {
   }
 
   isProductInCart(product: Product): boolean {
-    return this.productService.isInCart(product);
+    return this.cart.some(p => p.id === product.id);
   }
 
   onProductClick(product: Product): void {

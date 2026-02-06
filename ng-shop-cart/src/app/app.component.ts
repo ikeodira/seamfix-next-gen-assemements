@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './navbar/navbar.component';
-import { ProductService } from './services/product.service';
+import { StateService } from './services/state.service';
 
 @Component({
   selector: 'app-root',
@@ -14,15 +14,15 @@ import { ProductService } from './services/product.service';
 export class AppComponent implements OnInit {
   cartCount: number = 0;
 
-  constructor(private productService: ProductService) { }
+  constructor(private stateService: StateService) { }
 
   ngOnInit(): void {
-    this.productService.getCart().subscribe(cart => {
+    this.stateService.cart$.subscribe(cart => {
       this.cartCount = cart.length;
     });
   }
 
   handleSearch(query: string) {
-    this.productService.setSearchQuery(query);
+    this.stateService.setSearchQuery(query);
   }
 }
