@@ -37,8 +37,6 @@ export class ProductListComponent implements OnInit {
         this.stateService.setProducts(products);
       },
       error: (err) => {
-        // Error is already handled by interceptor/service but we might want to update local state if not done
-        // Actually ProductService re-throws, so we catch here to update global error state
         this.stateService.setError(err.message);
       }
     });
